@@ -1,0 +1,120 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#ifndef LISTVIEW_PRIVATE_H
+#define LISTVIEW_PRIVATE_H
+
+#include "WM.h"
+#include "LISTVIEW.h"
+#include "GUI_ARRAY.h"
+
+#if GUI_WINSUPPORT
+
+
+
+
+
+
+
+
+#define LISTVIEW_ID 0x4567
+
+#define LISTVIEW_H2P(h) (LISTVIEW_Obj*) WM_H2P(h)
+
+#if GUI_DEBUG_LEVEL > 1
+  #define LISTVIEW_ASSERT_IS_VALID_PTR(p) DEBUG_ERROROUT_IF(p->DebugId != LISTVIEW_ID, "xxx.c: Wrong handle type or Object not init'ed")
+  #define LISTVIEW_INIT_ID(p)   p->DebugId = LISTVIEW_ID
+  #define LISTVIEW_DEINIT_ID(p) p->DebugId = LISTVIEW_ID+1
+#else
+  #define LISTVIEW_ASSERT_IS_VALID_PTR(p)
+  #define LISTVIEW_INIT_ID(p)
+  #define LISTVIEW_DEINIT_ID(p)
+#endif
+
+
+
+
+
+
+
+
+typedef struct {
+  GUI_COLOR aBkColor[3];
+  GUI_COLOR aTextColor[3];
+} LISTVIEW_ITEM_INFO;
+
+typedef struct {
+  WM_HMEM hItemInfo;
+  char acText[1];
+} LISTVIEW_ITEM;
+
+typedef struct {
+  GUI_COLOR                    aBkColor[3];
+  GUI_COLOR                    aTextColor[3];
+  GUI_COLOR                    GridColor;
+  const GUI_FONT GUI_UNI_PTR * pFont;
+} LISTVIEW_PROPS;
+
+typedef struct {
+  WIDGET          Widget;
+  HEADER_Handle   hHeader;
+  GUI_ARRAY       RowArray;
+  GUI_ARRAY       AlignArray;
+  LISTVIEW_PROPS  Props;
+  int             Sel;
+  int             ShowGrid;
+  unsigned        RowDistY;
+  unsigned        LBorder;
+  unsigned        RBorder;
+  WM_SCROLL_STATE ScrollStateV;
+  WM_SCROLL_STATE ScrollStateH;
+  WM_HWIN         hOwner;
+  #if GUI_DEBUG_LEVEL > 1
+    int DebugId;
+  #endif  
+} LISTVIEW_Obj;
+
+
+
+
+
+
+
+
+extern LISTVIEW_PROPS LISTVIEW_DefaultProps;
+
+
+
+
+
+
+
+int      LISTVIEW__UpdateScrollParas   (LISTVIEW_Handle hObj, LISTVIEW_Obj* pObj);
+void     LISTVIEW__InvalidateInsideArea(LISTVIEW_Handle hObj, LISTVIEW_Obj* pObj);
+unsigned LISTVIEW__GetRowDistY         (const LISTVIEW_Obj* pObj);
+void     LISTVIEW__InvalidateRow       (LISTVIEW_Handle hObj, LISTVIEW_Obj* pObj, int Sel);
+int      LISTVIEW__UpdateScrollPos     (LISTVIEW_Handle hObj, LISTVIEW_Obj* pObj);
+
+#endif
+
+#else
+  void LISTVIEW_C(void) {}
+#endif
+
+

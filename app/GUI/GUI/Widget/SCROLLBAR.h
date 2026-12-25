@@ -1,0 +1,121 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#ifndef SCROLLBAR_H
+#define SCROLLBAR_H
+
+#include "WM.h"
+#include "DIALOG_Intern.h"
+#include "WIDGET.h"
+
+#if GUI_WINSUPPORT
+
+#if defined(__cplusplus)
+extern "C" {
+#endif
+
+
+
+
+
+
+
+
+
+
+
+
+#define SCROLLBAR_STATE_PRESSED    WIDGET_STATE_USER0
+
+
+
+
+
+#define SCROLLBAR_CF_VERTICAL     WIDGET_CF_VERTICAL
+#define SCROLLBAR_CF_FOCUSSABLE   WIDGET_STATE_FOCUSSABLE
+
+
+
+
+
+
+
+
+typedef WM_HMEM SCROLLBAR_Handle;
+
+
+
+
+
+
+
+
+SCROLLBAR_Handle SCROLLBAR_Create        (int x0, int y0, int xsize, int ysize, WM_HWIN hParent, int Id, int WinFlags, int SpecialFlags);
+SCROLLBAR_Handle SCROLLBAR_CreateIndirect(const GUI_WIDGET_CREATE_INFO* pCreateInfo, WM_HWIN hWinParent, int x0, int y0, WM_CALLBACK* cb);
+SCROLLBAR_Handle SCROLLBAR_CreateAttached(WM_HWIN hParent, int SpecialFlags);
+SCROLLBAR_Handle SCROLLBAR_CreateEx      (int x0, int y0, int xsize, int ysize, WM_HWIN hParent,
+                                          int WinFlags, int ExFlags, int Id);
+
+
+
+
+
+
+
+
+
+
+void SCROLLBAR_AddValue    (SCROLLBAR_Handle hObj, int Add);
+void SCROLLBAR_Dec         (SCROLLBAR_Handle hObj);
+void SCROLLBAR_Inc         (SCROLLBAR_Handle hObj);
+void SCROLLBAR_SetNumItems (SCROLLBAR_Handle hObj, int NumItems);
+void SCROLLBAR_SetPageSize (SCROLLBAR_Handle hObj, int PageSize);
+void SCROLLBAR_SetValue    (SCROLLBAR_Handle hObj, int v);
+int  SCROLLBAR_SetWidth    (SCROLLBAR_Handle hObj, int Width);
+void SCROLLBAR_SetState    (SCROLLBAR_Handle hObj, const WM_SCROLL_STATE* pState);
+
+
+
+
+
+
+
+
+GUI_COLOR SCROLLBAR_GetDefaultBkColor(unsigned int Index);
+GUI_COLOR SCROLLBAR_GetDefaultColor  (unsigned int Index);
+int       SCROLLBAR_GetDefaultWidth  (void);
+
+GUI_COLOR SCROLLBAR_SetDefaultBkColor(GUI_COLOR Color, unsigned int Index);
+GUI_COLOR SCROLLBAR_SetDefaultColor  (GUI_COLOR Color, unsigned int Index);
+int       SCROLLBAR_SetDefaultWidth  (int DefaultWidth);
+
+
+
+
+
+
+
+int SCROLLBAR_GetValue(SCROLLBAR_Handle hObj);
+
+#if defined(__cplusplus)
+  }
+#endif
+
+#endif
+#endif

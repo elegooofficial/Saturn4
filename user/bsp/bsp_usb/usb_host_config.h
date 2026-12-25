@@ -1,0 +1,252 @@
+
+
+
+
+
+
+
+
+#ifndef _USB_HOST_CONFIG_H_
+#define _USB_HOST_CONFIG_H_
+
+
+
+
+
+
+
+
+
+#ifndef USB_HOST_CONFIG_KHCI
+#define USB_HOST_CONFIG_KHCI (0U)
+#endif
+
+
+
+
+
+
+#ifndef USB_HOST_CONFIG_EHCI
+#define USB_HOST_CONFIG_EHCI (1U)
+#endif
+
+
+
+
+
+
+#ifndef USB_HOST_CONFIG_OHCI
+#define USB_HOST_CONFIG_OHCI (0U)
+#endif
+
+
+
+
+
+
+#ifndef USB_HOST_CONFIG_IP3516HS
+#define USB_HOST_CONFIG_IP3516HS (0U)
+#endif
+
+
+
+
+
+
+
+#define USB_HOST_CONFIG_MAX_HOST \
+    (USB_HOST_CONFIG_KHCI + USB_HOST_CONFIG_EHCI + USB_HOST_CONFIG_OHCI + USB_HOST_CONFIG_IP3516HS)
+
+
+
+
+
+#define USB_HOST_CONFIG_MAX_PIPES (16U)
+
+
+
+
+
+#define USB_HOST_CONFIG_MAX_TRANSFERS (16U)
+
+
+
+
+
+#define USB_HOST_CONFIG_INTERFACE_MAX_EP (4U)
+
+
+
+
+
+#define USB_HOST_CONFIG_CONFIGURATION_MAX_INTERFACE (5U)
+
+
+
+
+
+#define USB_HOST_CONFIG_MAX_POWER (250U)
+
+
+
+
+
+#define USB_HOST_CONFIG_ENUMERATION_MAX_RETRIES (3U)
+
+
+
+
+
+#define USB_HOST_CONFIG_ENUMERATION_MAX_STALL_RETRIES (1U)
+
+
+
+
+
+#define USB_HOST_CONFIG_MAX_NAK (3000U)
+
+
+#ifndef USB_HOST_CONFIG_BUFFER_PROPERTY_CACHEABLE
+#define USB_HOST_CONFIG_BUFFER_PROPERTY_CACHEABLE (0U)
+#endif
+
+#ifndef USB_HOST_CONFIG_COMPLIANCE_TEST
+#define USB_HOST_CONFIG_COMPLIANCE_TEST (0U)
+#endif
+
+
+#define USB_HOST_CONFIG_CLASS_AUTO_CLEAR_STALL (0U)
+
+
+#if ((defined USB_HOST_CONFIG_KHCI) && (USB_HOST_CONFIG_KHCI))
+
+
+
+
+#define USB_HOST_CONFIG_KHCI_DMA_ALIGN_BUFFER (64U)
+
+#endif
+
+
+#if ((defined USB_HOST_CONFIG_EHCI) && (USB_HOST_CONFIG_EHCI))
+
+
+
+
+
+#define USB_HOST_CONFIG_EHCI_FRAME_LIST_SIZE (1024U)
+
+
+
+
+#define USB_HOST_CONFIG_EHCI_MAX_QH (8U)
+
+
+
+
+#define USB_HOST_CONFIG_EHCI_MAX_QTD (8U)
+
+
+
+
+#define USB_HOST_CONFIG_EHCI_MAX_ITD (0U)
+
+
+
+
+#define USB_HOST_CONFIG_EHCI_MAX_SITD (0U)
+
+#endif
+
+
+#if ((defined USB_HOST_CONFIG_OHCI) && (USB_HOST_CONFIG_OHCI))
+
+
+
+
+#define USB_HOST_CONFIG_OHCI_MAX_ED (16U)
+
+
+
+
+#define USB_HOST_CONFIG_OHCI_MAX_GTD (16U)
+
+
+
+
+#define USB_HOST_CONFIG_OHCI_MAX_ITD (8U)
+
+#endif
+
+
+#if ((defined USB_HOST_CONFIG_IP3516HS) && (USB_HOST_CONFIG_IP3516HS))
+
+#define USB_HOST_CONFIG_IP3516HS_MAX_PIPE (32U)
+
+
+
+
+#define USB_HOST_CONFIG_IP3516HS_MAX_ATL (32U)
+
+
+
+
+#define USB_HOST_CONFIG_IP3516HS_MAX_INT (32U)
+
+
+
+
+#define USB_HOST_CONFIG_IP3516HS_MAX_ISO (0U)
+
+#endif
+
+
+
+
+
+
+#define USB_HOST_CONFIG_HUB (1U)
+
+
+
+
+
+
+#define USB_HOST_CONFIG_HID (1U)
+
+
+
+
+
+
+#define USB_HOST_CONFIG_MSD (1U)
+
+
+
+
+
+
+#define USB_HOST_CONFIG_CDC (1U)
+
+
+
+
+
+
+#define USB_HOST_CONFIG_AUDIO (1U)
+
+
+
+
+
+
+#define USB_HOST_CONFIG_PHDC (1U)
+
+
+
+
+
+
+#define USB_HOST_CONFIG_PRINTER (1U)
+
+#endif

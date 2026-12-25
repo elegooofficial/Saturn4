@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+    <fileVersion>5</fileVersion>
+    <fileChecksum>1391267403</fileChecksum>
+    <configuration>
+        <name>Debug</name>
+        <outputs>
+            <file>$PROJ_DIR$\..\..\user\clock_config.cpp</file>
+            <file>$PROJ_DIR$\..\..\user\bsp\sdmmc_config.cpp</file>
+            <file>$PROJ_DIR$\..\..\user\board.cpp</file>
+            <file>$PROJ_DIR$\..\iar\startup_MIMXRT1021.s</file>
+            <file>$PROJ_DIR$\..\..\libraries\system_MIMXRT1021.c</file>
+            <file>$PROJ_DIR$\..\..\user\pin_mux.cpp</file>
+            <file>$PROJ_DIR$\..\..\libraries\utilities\fsl_assert.c</file>
+            <file>$PROJ_DIR$\..\..\libraries\xip\evkmimxrt1020_flexspi_nor_config.c</file>
+            <file>$PROJ_DIR$\..\..\libraries\utilities\fsl_debug_console.c</file>
+            <file>$PROJ_DIR$\..\..\libraries\xip\fsl_flexspi_nor_boot.c</file>
+            <file>$PROJ_DIR$\..\..\user\Src\main.cpp</file>
+            <file>$PROJ_DIR$\..\dlp_lib.a</file>
+            <file>$PROJ_DIR$\..\project.a</file>
+        </outputs>
+        <forcedrebuild>
+            <name>[REBUILD_ALL]</name>
+        </forcedrebuild>
+    </configuration>
+    <configuration>
+        <name>Release</name>
+        <outputs />
+        <forcedrebuild>
+            <name>[MULTI_TOOL]</name>
+            <tool>ILINK</tool>
+        </forcedrebuild>
+        <forcedrebuild>
+            <name>[REBUILD_ALL]</name>
+        </forcedrebuild>
+    </configuration>
+</project>

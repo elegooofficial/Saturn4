@@ -1,0 +1,114 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#ifndef SLIDER_H
+#define SLIDER_H
+
+#include "WM.h"
+#include "DIALOG_Intern.h"
+#include "WIDGET.h"
+
+#if GUI_WINSUPPORT
+
+#if defined(__cplusplus)
+extern "C" {
+#endif
+
+
+
+
+
+
+
+
+
+
+
+
+#define SLIDER_STATE_PRESSED    WIDGET_STATE_USER0
+
+
+
+
+
+#define SLIDER_CF_VERTICAL WIDGET_CF_VERTICAL
+
+
+
+
+
+
+
+
+typedef WM_HMEM SLIDER_Handle;
+
+
+
+
+
+
+
+
+SLIDER_Handle SLIDER_Create        (int x0, int y0, int xsize, int ysize, WM_HWIN hParent, int Id, int WinFlags, int SpecialFlags);
+SLIDER_Handle SLIDER_CreateIndirect(const GUI_WIDGET_CREATE_INFO* pCreateInfo, WM_HWIN hWinParent, int x0, int y0, WM_CALLBACK* cb);
+SLIDER_Handle SLIDER_CreateEx      (int x0, int y0, int xsize, int ysize, WM_HWIN hParent,
+                                    int WinFlags, int ExFlags, int Id);
+
+
+
+
+
+
+
+
+
+
+
+
+void SLIDER_Inc         (SLIDER_Handle hObj);
+void SLIDER_Dec         (SLIDER_Handle hObj);
+void SLIDER_SetBkColor  (SLIDER_Handle hObj, GUI_COLOR Color);
+void SLIDER_SetWidth    (SLIDER_Handle hObj, int Width);
+void SLIDER_SetValue    (SLIDER_Handle hObj, int v);
+void SLIDER_SetRange    (SLIDER_Handle hObj, int Min, int Max);
+void SLIDER_SetNumTicks (SLIDER_Handle hObj, int NumTicks);
+
+
+
+
+
+
+
+
+void SLIDER_SetDefaultBkColor(GUI_COLOR Color);
+
+
+
+
+
+
+
+int SLIDER_GetValue(SLIDER_Handle hObj);
+
+#if defined(__cplusplus)
+  }
+#endif
+
+#endif
+#endif
