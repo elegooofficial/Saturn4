@@ -108,6 +108,29 @@ The IAR project references the prebuilt static libraries `project/project.a` and
 
 This repository contains third-party software, including Marlin-derived code, Arm CMSIS, NXP drivers, FatFs, and GUI-related components. Third-party components remain under their respective licenses and copyright notices.
 
+### Marlin and Arduino attribution
+
+Parts of `app/Marlin/` derive from [Marlin](https://github.com/MarlinFirmware/Marlin).
+[Marlin 1.1.8](https://github.com/MarlinFirmware/Marlin/tree/0640bd028215a01ff9a01a46d4dcb859ba208a20/Marlin)
+is the closest match among releases 1.1.5 through 1.1.9. The exact fork point is
+unknown. The upstream credits apply to inherited material. This firmware also
+contains subsequent adaptations for the printer, including its board interfaces,
+motion control and print workflow.
+
+- The restored Marlin notices specify GNU GPL version 3 or later
+  ([GPLv3 text](LICENSES/GPL-3.0.txt)). See the individual files for additional
+  credits and terms, including those for the underlying fonts.
+- Files in `app/arduino/` such as [Print.cpp](app/arduino/Print.cpp) specify
+  GNU LGPL version 2.1 or later ([LGPLv2.1 text](LICENSES/LGPL-2.1.txt)).
+  The restored vector and servo library notices also retain their own terms.
+- These license copies apply as specified by the component notices. They do
+  not assign a single license to this repository or its prebuilt libraries.
+
+**2026-12-28** — Restored upstream license notices and credits at the ends of
+matched source files to preserve existing line numbers. Added the license texts
+and this attribution note. These changes leave firmware code and build settings
+unchanged.
+
 ## Flashing Notice
 
 Verify the printer model, hardware revision, and firmware compatibility before flashing. Incorrect firmware or an interrupted update may make the device unusable. Keep a copy of the official firmware and follow the official recovery procedure when necessary.
