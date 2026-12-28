@@ -178,3 +178,9 @@ const u8g_fntpgm_uint8_t ISO10646_CZ[2832] U8G_SECTION(".progmem.ISO10646_CZ") =
   128,128,128,128,128,5,7,7,6,0,255,112,128,112,8,240,
   32,96,5,8,8,6,0,255,80,0,136,136,136,120,8,112
   };
+
+/*
+  Fontname: ISO10646_CZ
+  Copyright: A. Hardtung, public domain
+  Modified for Czech accents by Petr Zahradnik, http://www.zahradniksebavi.cz
+ */
