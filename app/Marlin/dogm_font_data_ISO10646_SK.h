@@ -138,3 +138,8 @@ const u8g_fntpgm_uint8_t ISO10646_SK[2203] U8G_SECTION(".progmem.ISO10646_SK") =
   0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,0,
   6,0,0,0,0,0,6,0,0,0,0,0,6,0,0,0,
   0,0,6,0,0,0,0,0,6,0,0};
+
+/*
+  Fontname: ISO10646_SK
+  Copyright: A. Hardtung, modified by Roman Moravcik
+ */
